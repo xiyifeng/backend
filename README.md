@@ -21,8 +21,11 @@ cp .env.example .env
 # 安装依赖
 pip install -r requirements.txt
 
+# 启动 MySQL（如未运行）
+sudo mkdir -p /var/run/mysqld && sudo chown mysql:mysql /var/run/mysqld && sudo service mysql start
+
 # 启动服务
-uvicorn app.main:app --reload
+python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ## API 文档
